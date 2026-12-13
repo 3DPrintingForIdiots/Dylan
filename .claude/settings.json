@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "vaisala-xweather": {
+      "source": {
+        "source": "github",
+        "repo": "vaisala-xweather/xweather-agent-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "xweather@vaisala-xweather": true
+  }
+}
