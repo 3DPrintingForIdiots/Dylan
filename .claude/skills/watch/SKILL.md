@@ -39,6 +39,13 @@ Needs: `ffmpeg`. Optional: `yt-dlp` (URLs), `Pillow` (contact sheets),
 `faster-whisper` or a Gemini key (speech). If a dependency is missing the script
 says which; install it with pip rather than giving up.
 
+**One-time setup (recommended, no Homebrew or sudo):** run `bash setup.sh` in this
+skill's folder. It builds `.venv` here with Python 3.12 (via `uv`), current
+`yt-dlp` + `deno` (YouTube needs both; yt-dlp no longer updates on Python 3.9),
+`faster-whisper` with `av<16` (newer PyAV breaks it), `Pillow`, and a static
+`ffmpeg`/`ffprobe`. Once `.venv` exists, `watch.py` re-runs itself under it, so
+plain `python3 watch.py ...` keeps working.
+
 ## 2. Look, in this order
 
 1. Read `timeline.md`: metadata, the uploader's description, then every frame path

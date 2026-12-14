@@ -24,6 +24,15 @@ import tempfile
 import urllib.error
 import urllib.request
 
+# If the skill has its own venv (../.venv, see setup.sh), run under it and put
+# its bin/ first on PATH so yt-dlp, deno, ffmpeg and ffprobe installed there are found.
+_VENV = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".venv")
+_VENV_PY = os.path.join(_VENV, "bin", "python")
+if os.path.exists(_VENV_PY):
+    os.environ["PATH"] = os.path.join(_VENV, "bin") + os.pathsep + os.environ.get("PATH", "")
+    if os.path.realpath(sys.prefix) != os.path.realpath(_VENV):
+        os.execv(_VENV_PY, [_VENV_PY, os.path.abspath(__file__)] + sys.argv[1:])
+
 FRAME_WIDTH = 512        # px; enough to read on-screen text, cheap to view
 SHEET_COLS = 4
 SHEET_ROWS = 3
